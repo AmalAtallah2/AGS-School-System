@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="icon" href="Imgs/preview.png" type="image/x-icon"/>
+    <title>AGS School</title>
+    <style>
+        *{
+            font-family: 'Poppins', sans-serif;
+            box-sizing: border-box;
+            margin: 0px;
+            padding: 0px;
+        }
+
+        body{
+            background-color: #e4dccf;
+        }
+
+        .container{
+            background-color: #7d9d9c;
+            height: 540px;
+            width: 440px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        .btn{
+            width: 200px;
+            background-color: #fff6e8;
+            margin-top: 20px;
+            border-radius: 5px;
+            color: #576f72;
+        }
+        label{
+            color: #fff6e8;
+            margin-right: 110px;
+ 
+        }
+        input{
+            border-style: solid;
+            background-color: #fff6e8;
+
+        }
+        ::placeholder{
+            font-size: 12px;
+            padding-left: 5px;
+        }
+        .container a {
+            color: #fff6e8;
+            font-size: 15px;
+            text-decoration: none;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .container a:hover {
+            text-decoration: underline ;
+        }
+        .container hr {
+            border: 1px solid white ;
+            margin-bottom: 15px ;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+        <center>
+            <form action="" class="needs-validation" novalidate onsubmit="return false">
+                <div class="row">
+                    <div class="col-12"><img src="Imgs/preview.png" alt="logo" width="85px" height="80px"></div>
+                </div>
+                <div class="row" style="margin-top: 10px;">
+                    <div class="col-6">
+                        <label for="fname" class="form-label">First Name</label>
+                        <input type="text" placeholder="First Name" class="form-control" id="fname" required>
+                        <div class="valid-feedback">Nice Name!</div>
+                        <div class="invalid-feedback">Invalid:(</div>
+                    </div>
+                    <div class="col-6">
+                        <label for="lname" class="form-label">Last Name</label>
+                        <input type="text" placeholder="Last Name" class="form-control" id="lname" required>
+                        <div class="valid-feedback">Nice Name!</div>
+                        <div class="invalid-feedback">Invalid:(</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <br>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <label for="email">UserName</label>
+                        <input type="email" placeholder="UserName\Email" class="form-control" id="email" required>
+                        <div class="valid-feedback">Valid Email !</div>
+                        <div class="invalid-feedback">Oh no ! would you write a valid email please</div>
+                    </div>
+                    <div class="col-6">
+                        <label for="password">Password</label>
+                        <input type="password" placeholder="&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;" class="form-control" minlength="6" maxlength="10" id="password" required>
+                        <div class="valid-feedback">Valid Password !</div>
+                        <div class="invalid-feedback">Oh no ! would you write a valid password please</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col"style="color: #fff6e8; margin-top: 15px;">Are You....?</div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <label for="teacher">Teacher</label>
+                        <input style="margin-left: -80px;" type="radio" id="teacher" name="radio" value="teacher" required>
+                        <div class="valid-feedback">Thanks</div>
+                        <div class="invalid-feedback">Oh no ! would you choose please</div>
+                    </div>
+                    <div class="col-6">
+                        <label for="student">Student</label>
+                        <input style="margin-left: -80px;" type="radio" id="student" name="radio" value="student" required>
+                        <div class="valid-feedback">Thanks</div>
+                        <div class="invalid-feedback">Oh no ! would you choose please</div>
+                    </div>
+                </div>
+
+                <hr>
+                
+                <div class="col-12">
+                    <button class="btn" type="submit" onclick="sub()">Submit</button>
+                </div>
+            </form>
+        </center>
+    </div>
+
+    <script src="js/bootstrap.bundle.js "></script>
+    <script>
+        (function() {
+            'use strict'
+            var forms = document.querySelectorAll('.needs-validation')
+            Array.prototype.slice.call(forms)
+                .forEach(function(form) {
+                    form.addEventListener('submit', function(event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+        })()
+
+        function sub(){
+            var radio = document.querySelector('input[name="radio"]:checked').value;
+            var url = radio === "teacher" ? "Teachers.html" : "Students.html";
+            window.location.href = url;
+        }
+
+    </script>
+</body>
+</html>

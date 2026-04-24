@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="icon" href="Imgs/preview.png" type="image/x-icon"/>
+    <title>AGS School</title>
+    <style>
+        *{
+            font-family: 'Poppins', sans-serif;
+            box-sizing: border-box;
+            margin: 0px;
+            padding: 0px;
+
+        }
+
+        body{
+            background-color: #e4dccf;
+        }
+
+        .container{
+            background-color: #7d9d9c;
+            height: 410px;
+            width: 440px;
+            margin-top: 100px;
+            border-radius: 5px;
+        }
+        .btn{
+            width: 200px;
+            background-color: #fff6e8;
+            margin-top: 20px;
+            border-radius: 5px;
+            color: #576f72;
+        }
+        label{
+            color: #fff6e8;
+ 
+        }
+        input{
+            border-style: solid;
+            background-color: #fff6e8;
+
+        }
+        ::placeholder{
+            font-size: 12px;
+            padding-left: 5px;
+        }
+        .container a {
+            color: #fff6e8;
+            font-size: 15px;
+            text-decoration: none;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .container a:hover {
+            text-decoration: underline ;
+        }
+        .container hr {
+            border: 1px solid white ;
+            margin-bottom: 15px ;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <center>
+            <form action="" class="needs-validation" novalidate>
+                <div class="row">
+                    <div class="col-12"><img src="Imgs/preview.png" alt="logo" width="85px" height="80px" style="margin-top: 30px;"></div>
+                </div>
+                <div class="row">
+                    <br>
+                </div>
+                <div class="row">
+                    <div class="col-6"><label for="validationCustom03">UserName</label><input type="email" placeholder="UserName\Email" class="form-control" id="validationCustom03" required>
+                        <div class="valid-feedback">Valid Email !</div>
+                        <div class="invalid-feedback">Oh no ! Could you write a valid email please</div>
+                    </div>
+                    <div class="col-6"><label for="validationCustom04">Password</label><input type="password" placeholder="&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;" class="form-control" id="validationCustom04" required>
+                        <div class="valid-feedback">Valid Password !</div>
+                        <div class="invalid-feedback">Oh no ! Could you write a valid password please</div>
+                    </div>
+                </div>
+
+                <hr>
+                
+                <div class="col-12">
+                    <a href="#"><button class="btn" type="submit">Submit</button></a>
+                </div>
+            </form>
+        </center>
+    </div>
+
+    <script src="js/bootstrap.bundle.js "></script>
+    <script>
+        (function() {
+            'use strict'
+            var forms = document.querySelectorAll('.needs-validation')
+            Array.prototype.slice.call(forms)
+                .forEach(function(form) {
+                    form.addEventListener('submit', function(event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+        })()
+    </script>
+</body>
+</html>
